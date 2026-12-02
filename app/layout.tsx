@@ -2,6 +2,7 @@ import { OrganizationSchema, WebsiteSchema } from '@/components/seo/JsonLd'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Oswald } from 'next/font/google'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
+import { GoogleTagManager } from '@/components/analytics/GoogleTagManager'
 import { SITE_CONFIG } from '@/lib/config/site'
 import '@/styles/globals.css'
 
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className={`${inter.variable} ${oswald.variable} antialiased`}>
+        <GoogleTagManager />
         <OrganizationSchema />
         <WebsiteSchema />
         <ThemeProvider>

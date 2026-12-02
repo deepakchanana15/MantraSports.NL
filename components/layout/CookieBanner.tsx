@@ -24,6 +24,7 @@ export function CookieBanner() {
     } catch {
       // private browsing — ignore
     }
+    window.dispatchEvent(new Event('mantra-cookie-consent'))
     setVisible(false)
   }
 
